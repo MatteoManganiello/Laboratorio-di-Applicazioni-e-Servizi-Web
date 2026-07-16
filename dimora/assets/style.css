@@ -1,0 +1,391 @@
+/* ==========================================================================
+   EventiApp — Foglio di stile della pagina pubblica
+   Design responsive mobile-first, orientato a usabilità e accessibilità
+   (contrasto adeguato, focus visibili, aree touch ampie, tema scuro).
+   ========================================================================== */
+
+/* --- Design tokens ------------------------------------------------------- */
+:root {
+    --primario:       #4f46e5;   /* indaco */
+    --primario-scuro: #4338ca;
+    --accento:        #ec4899;   /* rosa, per l'hero */
+    --testo:          #1f2937;
+    --testo-tenue:    #6b7280;
+    --sfondo:         #f9fafb;
+    --superficie:     #ffffff;
+    --bordo:          #e5e7eb;
+    --successo:       #16a34a;
+    --errore:         #dc2626;
+    --raggio:         14px;
+    --ombra:          0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+    --ombra-forte:    0 20px 40px rgba(0,0,0,.18);
+    --wrap:           1080px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --testo:       #e5e7eb;
+        --testo-tenue: #9ca3af;
+        --sfondo:      #0f172a;
+        --superficie:  #1e293b;
+        --bordo:       #334155;
+    }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* L'attributo HTML `hidden` deve sempre nascondere l'elemento: senza
+   !important una regola d'autore con `display` (es. .modale{display:flex})
+   avrebbe la precedenza sullo stile del browser, lasciando visibile
+   ciò che dovrebbe essere nascosto. */
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--testo);
+    background: var(--sfondo);
+    line-height: 1.6;
+}
+
+h1, h2, h3 { line-height: 1.25; }
+
+a { color: var(--primario); }
+
+:focus-visible {
+    outline: 3px solid var(--primario);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Contenitore centrato a larghezza massima */
+.wrap {
+    width: 100%;
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+/* Link "salta al contenuto": visibile solo quando riceve il focus */
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    background: var(--primario);
+    color: #fff;
+    padding: .6rem 1rem;
+    border-radius: 0 0 var(--raggio) 0;
+    z-index: 200;
+}
+.skip-link:focus { left: 0; }
+
+/* ============================== HEADER ================================== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--superficie);
+    border-bottom: 1px solid var(--bordo);
+    backdrop-filter: saturate(180%) blur(6px);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.2rem;
+    text-decoration: none;
+    color: var(--testo);
+}
+
+nav[aria-label="Principale"] { display: flex; gap: .5rem; align-items: center; }
+
+.link-nav {
+    font: inherit;
+    font-weight: 600;
+    font-size: .92rem;
+    color: var(--testo);
+    text-decoration: none;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: .45rem .9rem;
+    cursor: pointer;
+}
+.link-nav:hover { background: var(--sfondo); border-color: var(--bordo); }
+
+/* =============================== HERO ================================== */
+.hero {
+    background: linear-gradient(135deg, var(--primario) 0%, var(--accento) 100%);
+    color: #fff;
+    padding: clamp(3rem, 8vw, 5.5rem) 0;
+    text-align: center;
+}
+
+.hero h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 6vw, 3.25rem);
+    font-weight: 800;
+}
+
+.hero-sub {
+    max-width: 40ch;
+    margin: 0 auto 1.75rem;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    opacity: .95;
+}
+
+/* =============================== BOTTONI =============================== */
+.btn {
+    display: inline-block;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    padding: .7rem 1.4rem;
+    border: none;
+    border-radius: 999px;
+    background: var(--primario);
+    color: #fff;
+    transition: transform .05s ease, background .15s ease, box-shadow .15s ease;
+}
+.btn:hover { background: var(--primario-scuro); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+
+.btn-hero {
+    background: #fff;
+    color: var(--primario);
+    box-shadow: var(--ombra-forte);
+}
+.btn-hero:hover { background: #fff; box-shadow: none; }
+
+.btn-primario { background: var(--primario); }
+.largo { width: 100%; }
+
+/* ========================= GRIGLIA DEGLI EVENTI ======================== */
+#eventi { padding: clamp(2rem, 6vw, 3.5rem) 0; }
+#eventi h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin: 0 0 1.5rem; }
+
+.griglia {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--superficie);
+    border: 1px solid var(--bordo);
+    border-radius: var(--raggio);
+    box-shadow: var(--ombra);
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--ombra-forte); }
+
+/* Fascia colorata "data" in cima alla card */
+.card-data {
+    align-self: flex-start;
+    background: linear-gradient(135deg, var(--primario), var(--accento));
+    color: #fff;
+    font-weight: 700;
+    font-size: .82rem;
+    padding: .3rem .8rem;
+    border-radius: 999px;
+}
+
+.card h3 { margin: 0; font-size: 1.25rem; }
+
+.card .dettagli {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    color: var(--testo-tenue);
+    font-size: .92rem;
+}
+
+.card .fascia-basso {
+    margin-top: auto;
+    padding-top: .5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+}
+
+.posti {
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--successo);
+}
+.posti.pochi { color: #d97706; }
+.posti.esauriti { color: var(--errore); }
+
+.prezzo-tag { font-weight: 800; font-size: 1.05rem; }
+
+/* ============================ CAMPI FORM =============================== */
+.campo { margin-bottom: 1rem; }
+.campo label { display: block; font-weight: 600; margin-bottom: .35rem; font-size: .92rem; }
+.campo input {
+    width: 100%;
+    padding: .65rem .8rem;
+    font: inherit;
+    color: var(--testo);
+    background: var(--superficie);
+    border: 1px solid var(--bordo);
+    border-radius: 10px;
+}
+.aiuto { color: var(--testo-tenue); font-size: .82rem; }
+
+/* ============================== MESSAGGI ============================== */
+.messaggio-errore {
+    margin: .5rem 0;
+    padding: .6rem .8rem;
+    background: rgba(220,38,38,.1);
+    color: var(--errore);
+    border-radius: 10px;
+    font-size: .9rem;
+    white-space: pre-line;   /* rispetta gli a-capo dei dettagli */
+}
+.stato { color: var(--testo-tenue); padding: 1.5rem 0; text-align: center; }
+
+/* =============================== MODALE ================================ */
+.modale {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    z-index: 100;
+}
+
+.modale-box {
+    position: relative;
+    background: var(--superficie);
+    border-radius: var(--raggio);
+    padding: 2rem;
+    width: 100%;
+    max-width: 460px;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: var(--ombra-forte);
+}
+.modale-box h2 { margin-top: 0; }
+
+.chiudi {
+    position: absolute;
+    top: .75rem;
+    right: .9rem;
+    font-size: 1.6rem;
+    line-height: 1;
+    background: none;
+    border: none;
+    color: var(--testo-tenue);
+    cursor: pointer;
+    padding: .2rem .5rem;
+    border-radius: 8px;
+}
+.chiudi:hover { background: var(--sfondo); }
+
+.evento-info {
+    background: var(--sfondo);
+    border-radius: 10px;
+    padding: .7rem .9rem;
+    font-size: .92rem;
+    color: var(--testo-tenue);
+    margin-bottom: 1.25rem;
+}
+
+/* ---- Vista di conferma prenotazione ---- */
+#vista-conferma { text-align: center; }
+
+.icona-ok {
+    width: 64px; height: 64px;
+    margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--successo);
+    color: #fff;
+    font-size: 2rem;
+    border-radius: 50%;
+}
+
+.codice-grande {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: .15em;
+    color: var(--primario);
+    background: var(--sfondo);
+    border: 2px dashed var(--bordo);
+    border-radius: 10px;
+    padding: .75rem;
+    margin: 1rem 0;
+}
+
+.riepilogo {
+    text-align: left;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: .35rem .9rem;
+    font-size: .92rem;
+    margin: 0 0 1.5rem;
+}
+.riepilogo dt { font-weight: 700; color: var(--testo-tenue); }
+.riepilogo dd { margin: 0; }
+
+/* ---- Risultato ricerca prenotazione ---- */
+.risultato {
+    margin-top: 1.25rem;
+    padding: 1rem;
+    border-radius: 10px;
+    background: var(--sfondo);
+    border: 1px solid var(--bordo);
+    font-size: .92rem;
+}
+.risultato.non-trovato { color: var(--errore); }
+
+/* =============================== TOAST ================================= */
+.toast {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: .8rem 1.3rem;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 600;
+    box-shadow: var(--ombra-forte);
+    z-index: 150;
+    max-width: 90vw;
+    text-align: center;
+}
+.toast-successo { background: var(--successo); }
+.toast-errore   { background: var(--errore); }
+
+/* =============================== FOOTER =============================== */
+.site-footer {
+    margin-top: 3rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--bordo);
+    text-align: center;
+    color: var(--testo-tenue);
+    font-size: .88rem;
+}
+.site-footer p { margin: .3rem 0; }
+
+/* ========================= RIDUZIONE MOVIMENTO ======================== */
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+    .card:hover { transform: none; }
+}

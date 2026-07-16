@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Villa tra le colline toscane al tramonto">
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6d8a8"/>
+      <stop offset=".55" stop-color="#eeb98a"/>
+      <stop offset="1" stop-color="#e2a377"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#cielo)"/>
+  <circle cx="620" cy="180" r="52" fill="#f9e9c8"/>
+  <!-- colline in profondità -->
+  <path d="M0 340 Q180 270 400 330 T800 320 V600 H0 Z" fill="#a8b98a"/>
+  <path d="M0 420 Q220 340 480 410 T800 400 V600 H0 Z" fill="#7d9868"/>
+  <path d="M0 500 Q260 430 520 490 T800 480 V600 H0 Z" fill="#5d7a4e"/>
+  <!-- cipressi -->
+  <g fill="#3c5535">
+    <ellipse cx="120" cy="420" rx="16" ry="66"/>
+    <ellipse cx="158" cy="438" rx="13" ry="52"/>
+    <ellipse cx="672" cy="430" rx="15" ry="60"/>
+    <ellipse cx="706" cy="448" rx="12" ry="46"/>
+  </g>
+  <!-- villa -->
+  <g>
+    <rect x="300" y="330" width="220" height="130" rx="4" fill="#f3e3c3"/>
+    <path d="M288 334 L410 270 L532 334 Z" fill="#b4623f"/>
+    <rect x="330" y="360" width="36" height="46" rx="16" fill="#6d5033"/>
+    <rect x="392" y="360" width="36" height="46" rx="16" fill="#6d5033"/>
+    <rect x="454" y="360" width="36" height="46" rx="16" fill="#6d5033"/>
+    <rect x="386" y="416" width="48" height="44" rx="3" fill="#5a4029"/>
+  </g>
+  <!-- pergolato -->
+  <g stroke="#8a6a45" stroke-width="7" stroke-linecap="round">
+    <line x1="560" y1="460" x2="560" y2="392"/>
+    <line x1="640" y1="460" x2="640" y2="392"/>
+    <line x1="544" y1="392" x2="656" y2="392"/>
+  </g>
+  <rect x="544" y="378" width="112" height="12" rx="6" fill="#4f6b42"/>
+</svg>

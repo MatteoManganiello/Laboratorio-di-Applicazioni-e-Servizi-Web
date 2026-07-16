@@ -1,0 +1,400 @@
+/* ==========================================================================
+   Gestione Eventi — Foglio di stile dell'area riservata (admin)
+   Design responsive, mobile-first, con attenzione a usabilità e
+   accessibilità (contrasto, focus visibili, aree touch adeguate).
+   ========================================================================== */
+
+/* --- Variabili di tema (design tokens) ---------------------------------- */
+:root {
+    --colore-primario:      #2563eb;
+    --colore-primario-scuro:#1d4ed8;
+    --colore-testo:         #1f2937;
+    --colore-testo-tenue:   #6b7280;
+    --colore-sfondo:        #f3f4f6;
+    --colore-superficie:    #ffffff;
+    --colore-bordo:         #e5e7eb;
+    --colore-successo:      #16a34a;
+    --colore-errore:        #dc2626;
+    --colore-attenzione:    #d97706;
+    --raggio:               10px;
+    --ombra:                0 1px 3px rgba(0, 0, 0, .1), 0 1px 2px rgba(0, 0, 0, .06);
+    --ombra-forte:          0 10px 25px rgba(0, 0, 0, .15);
+    --spazio:               1rem;
+    --larghezza-max:        1100px;
+}
+
+/* Adattamento automatico al tema scuro del sistema operativo */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --colore-testo:       #e5e7eb;
+        --colore-testo-tenue: #9ca3af;
+        --colore-sfondo:      #111827;
+        --colore-superficie:  #1f2937;
+        --colore-bordo:       #374151;
+    }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* L'attributo HTML `hidden` deve sempre nascondere l'elemento: senza
+   !important una regola d'autore con `display` (es. .modale{display:flex})
+   avrebbe la precedenza sullo stile del browser, lasciando visibile
+   ciò che dovrebbe essere nascosto (modale, toast, box di errore...). */
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--colore-testo);
+    background: var(--colore-sfondo);
+    line-height: 1.5;
+}
+
+/* Focus visibile e coerente su tutti gli elementi interattivi
+   (fondamentale per la navigazione da tastiera) */
+:focus-visible {
+    outline: 3px solid var(--colore-primario);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   PAGINA DI LOGIN
+   ========================================================================== */
+.pagina-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: var(--spazio);
+}
+
+.card-login {
+    width: 100%;
+    max-width: 380px;
+    background: var(--colore-superficie);
+    padding: 2rem;
+    border-radius: var(--raggio);
+    box-shadow: var(--ombra-forte);
+}
+
+.card-login h1 { margin: 0 0 .25rem; font-size: 1.5rem; }
+.sottotitolo   { margin: 0 0 1.5rem; color: var(--colore-testo-tenue); }
+
+.credenziali-demo {
+    margin: 1.5rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--colore-bordo);
+    font-size: .85rem;
+    color: var(--colore-testo-tenue);
+    text-align: center;
+}
+
+/* ==========================================================================
+   CAMPI DEI FORM
+   ========================================================================== */
+.campo { margin-bottom: 1rem; }
+
+.campo label {
+    display: block;
+    margin-bottom: .35rem;
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+.campo input,
+.campo textarea,
+.campo select {
+    width: 100%;
+    padding: .6rem .75rem;
+    font: inherit;
+    color: var(--colore-testo);
+    background: var(--colore-superficie);
+    border: 1px solid var(--colore-bordo);
+    border-radius: var(--raggio);
+}
+
+.campo textarea { resize: vertical; }
+
+.riga-campi {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: .75rem;
+}
+
+/* ==========================================================================
+   PULSANTI
+   ========================================================================== */
+.btn,
+button[type="submit"] {
+    display: inline-block;
+    padding: .6rem 1.1rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    border-radius: var(--raggio);
+    background: var(--colore-primario);
+    color: #fff;
+    transition: background .15s ease, transform .05s ease;
+}
+
+.btn:hover,
+button[type="submit"]:hover { background: var(--colore-primario-scuro); }
+.btn:active { transform: translateY(1px); }
+
+.btn:disabled,
+button:disabled { opacity: .6; cursor: not-allowed; }
+
+/* Il pulsante del login occupa tutta la larghezza */
+#btn-accedi { width: 100%; margin-top: .5rem; }
+
+.btn-secondario {
+    background: transparent;
+    color: var(--colore-testo);
+    border: 1px solid var(--colore-bordo);
+}
+.btn-secondario:hover { background: var(--colore-bordo); }
+
+.btn-piccolo { padding: .35rem .6rem; font-size: .8rem; }
+
+.btn-pericolo { background: var(--colore-errore); }
+.btn-pericolo:hover { background: #b91c1c; }
+
+/* ==========================================================================
+   MESSAGGI
+   ========================================================================== */
+.messaggio-errore {
+    margin: .5rem 0;
+    padding: .6rem .75rem;
+    background: rgba(220, 38, 38, .1);
+    color: var(--colore-errore);
+    border-radius: var(--raggio);
+    font-size: .9rem;
+}
+
+.stato { color: var(--colore-testo-tenue); padding: 1rem 0; }
+
+/* ==========================================================================
+   AREA ADMIN — struttura
+   ========================================================================== */
+.barra-superiore {
+    background: var(--colore-superficie);
+    border-bottom: 1px solid var(--colore-bordo);
+    box-shadow: var(--ombra);
+}
+
+.barra-contenuto {
+    max-width: var(--larghezza-max);
+    margin: 0 auto;
+    padding: .75rem var(--spazio);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spazio);
+    flex-wrap: wrap;
+}
+
+.barra-superiore h1 { margin: 0; font-size: 1.25rem; }
+
+.utente-info {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    font-size: .9rem;
+}
+
+.contenitore {
+    max-width: var(--larghezza-max);
+    margin: 0 auto;
+    padding: var(--spazio);
+}
+
+/* --- Navigazione a schede ------------------------------------------------ */
+.tab-nav {
+    display: flex;
+    gap: .25rem;
+    border-bottom: 2px solid var(--colore-bordo);
+    margin-bottom: 1.5rem;
+}
+
+.tab {
+    padding: .6rem 1.1rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: var(--colore-testo-tenue);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+}
+
+.tab.attiva {
+    color: var(--colore-primario);
+    border-bottom-color: var(--colore-primario);
+}
+
+.intestazione-sezione {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spazio);
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.intestazione-sezione h2 { margin: 0; }
+
+/* --- Griglia delle schede evento ----------------------------------------- */
+.griglia-eventi {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--spazio);
+}
+
+.card-evento {
+    background: var(--colore-superficie);
+    border: 1px solid var(--colore-bordo);
+    border-radius: var(--raggio);
+    padding: 1.1rem;
+    box-shadow: var(--ombra);
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.card-evento h3 { margin: 0; font-size: 1.1rem; }
+
+.card-evento .meta {
+    font-size: .85rem;
+    color: var(--colore-testo-tenue);
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+}
+
+.badge {
+    display: inline-block;
+    align-self: flex-start;
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 600;
+}
+
+.badge-posti      { background: rgba(37, 99, 235, .12);  color: var(--colore-primario); }
+.badge-esaurito   { background: rgba(220, 38, 38, .12);  color: var(--colore-errore); }
+.badge-gratuito   { background: rgba(22, 163, 74, .12);  color: var(--colore-successo); }
+
+.card-evento .azioni {
+    margin-top: auto;
+    padding-top: .75rem;
+    display: flex;
+    gap: .5rem;
+}
+
+/* --- Tabella prenotazioni ------------------------------------------------ */
+.tabella-wrapper { overflow-x: auto; }   /* scroll orizzontale su mobile */
+
+.tabella {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--colore-superficie);
+    border-radius: var(--raggio);
+    overflow: hidden;
+    box-shadow: var(--ombra);
+}
+
+.tabella th,
+.tabella td {
+    padding: .7rem .9rem;
+    text-align: left;
+    border-bottom: 1px solid var(--colore-bordo);
+    white-space: nowrap;
+}
+
+.tabella th {
+    background: var(--colore-sfondo);
+    font-size: .82rem;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: var(--colore-testo-tenue);
+}
+
+.tabella tbody tr:hover { background: rgba(37, 99, 235, .04); }
+
+.stato-confermata { color: var(--colore-successo); font-weight: 600; }
+.stato-annullata  { color: var(--colore-errore);   font-weight: 600; }
+
+.azioni-riga { display: flex; gap: .4rem; }
+
+.filtro-evento { font-size: .9rem; display: flex; align-items: center; gap: .5rem; }
+.filtro-evento select { width: auto; }
+
+/* ==========================================================================
+   MODALE
+   ========================================================================== */
+.modale {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spazio);
+    z-index: 50;
+}
+
+.modale-contenuto {
+    background: var(--colore-superficie);
+    border-radius: var(--raggio);
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--ombra-forte);
+}
+
+.modale-contenuto h2 { margin-top: 0; }
+
+.azioni-modale {
+    display: flex;
+    justify-content: flex-end;
+    gap: .5rem;
+    margin-top: 1rem;
+}
+
+/* ==========================================================================
+   TOAST (notifiche temporanee)
+   ========================================================================== */
+.toast {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: .8rem 1.25rem;
+    border-radius: var(--raggio);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: var(--ombra-forte);
+    z-index: 100;
+    max-width: 90vw;
+}
+
+.toast-successo { background: var(--colore-successo); }
+.toast-errore   { background: var(--colore-errore); }
+
+/* ==========================================================================
+   RESPONSIVE — adattamenti per schermi piccoli
+   ========================================================================== */
+@media (max-width: 560px) {
+    .riga-campi { grid-template-columns: 1fr; }   /* campi in colonna */
+    .barra-contenuto { justify-content: center; text-align: center; }
+    .intestazione-sezione { flex-direction: column; align-items: stretch; }
+}
+
+/* Rispetto della preferenza di sistema per ridurre le animazioni */
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}

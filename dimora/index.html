@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<!--
+    index.html — pagina pubblica di Dimora
+    ---------------------------------------------------------------------
+    Marketplace di affitti: ricerca per città/date/ospiti, filtri
+    (prezzo, camere, servizi), dettaglio annuncio e prenotazione o
+    richiesta di contatto. Tutti i dati viaggiano via fetch() sulle
+    API RESTful del progetto (assets/app.js).
+-->
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+          content="Dimora — case in affitto per soggiorni brevi e lunghi periodi: cerca per città e date, confronta gli annunci e prenota online.">
+    <title>Dimora · Case in affitto, brevi e lunghi periodi</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+    <a href="#risultati" class="skip-link">Salta ai risultati</a>
+
+    <!-- ============================== HEADER ============================== -->
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a href="./" class="logo" aria-label="Dimora, pagina iniziale">
+                <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+                    <path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor"
+                          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5.5 10.5V20h13v-9.5" fill="none" stroke="currentColor"
+                          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="10" y="14" width="4" height="6" fill="currentColor" rx="1"/>
+                </svg>
+                Dimora
+            </a>
+            <nav aria-label="Principale">
+                <button id="btn-cerca-codice" class="link-nav" type="button">La mia prenotazione</button>
+                <a href="admin/login.php" class="link-nav">Area riservata</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =============================== HERO =============================== -->
+    <section class="hero">
+        <div class="wrap">
+            <h1>La casa giusta, per una notte<br>o per gli anni a venire</h1>
+            <p class="hero-sub">Ville, appartamenti e baite in tutta Italia.
+               Prenota un soggiorno o richiedi una visita: bastano due minuti.</p>
+
+            <!-- Card di ricerca -->
+            <form id="form-ricerca" class="ricerca" novalidate>
+                <!-- Segmented control: tipo di contratto -->
+                <div class="segmenti" role="radiogroup" aria-label="Tipo di affitto">
+                    <label class="segmento">
+                        <input type="radio" name="contratto" value="breve" checked>
+                        <span>Soggiorni brevi</span>
+                    </label>
+                    <label class="segmento">
+                        <input type="radio" name="contratto" value="lungo">
+                        <span>Affitti lunghi</span>
+                    </label>
+                </div>
+
+                <div class="ricerca-campi">
+                    <div class="campo campo-citta">
+                        <label for="ricerca-citta">Dove</label>
+                        <input type="text" id="ricerca-citta" placeholder="Città o zona"
+                               autocomplete="address-level2">
+                    </div>
+                    <div class="campo solo-breve">
+                        <label for="ricerca-checkin">Check-in</label>
+                        <input type="date" id="ricerca-checkin">
+                    </div>
+                    <div class="campo solo-breve">
+                        <label for="ricerca-checkout">Check-out</label>
+                        <input type="date" id="ricerca-checkout">
+                    </div>
+                    <div class="campo campo-ospiti solo-breve">
+                        <label for="ricerca-ospiti">Ospiti</label>
+                        <input type="number" id="ricerca-ospiti" min="1" placeholder="2">
+                    </div>
+                    <button type="submit" class="btn btn-primario btn-cerca">Cerca</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ============================= CONTENUTO ============================ -->
+    <main id="risultati" class="wrap">
+
+        <!-- Barra dei filtri -->
+        <div class="filtri" role="group" aria-label="Filtri di ricerca">
+            <label class="filtro-select">
+                <span>Prezzo max</span>
+                <select id="filtro-prezzo"></select>
+            </label>
+            <label class="filtro-select">
+                <span>Camere</span>
+                <select id="filtro-camere">
+                    <option value="">Qualsiasi</option>
+                    <option value="1">1+</option>
+                    <option value="2">2+</option>
+                    <option value="3">3+</option>
+                </select>
+            </label>
+
+            <!-- Chip dei servizi (toggle) -->
+            <div class="chips" id="chips-servizi" aria-label="Servizi richiesti"></div>
+
+            <button type="button" id="btn-azzera" class="link-azzera" hidden>
+                Azzera filtri
+            </button>
+        </div>
+
+        <p id="conteggio" class="conteggio" aria-live="polite"></p>
+
+        <div id="lista-annunci" class="griglia"></div>
+
+        <!-- Stato vuoto / errore -->
+        <div id="stato-vuoto" class="stato-vuoto" hidden>
+            <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true">
+                <path d="M3 11.5 12 4l9 7.5M5.5 10.5V20h13v-9.5" fill="none"
+                      stroke="currentColor" stroke-width="1.6"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="4" y1="21" x2="20" y2="3" stroke="currentColor"
+                      stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <h2>Nessun alloggio trovato</h2>
+            <p>Prova ad allargare la ricerca: cambia date, città o togli qualche filtro.</p>
+        </div>
+    </main>
+
+    <!-- ================== MODALE: DETTAGLIO + PRENOTAZIONE ================ -->
+    <div id="modale-dettaglio" class="modale" hidden>
+        <div class="modale-box modale-larga" role="dialog" aria-modal="true"
+             aria-labelledby="dettaglio-titolo">
+            <button class="chiudi" data-chiudi aria-label="Chiudi">&times;</button>
+
+            <!-- Vista 1: dettaglio + form -->
+            <div id="vista-dettaglio">
+                <img id="dettaglio-foto" class="dettaglio-foto" src="" alt="">
+                <div class="dettaglio-corpo">
+                    <div class="dettaglio-testa">
+                        <div>
+                            <h2 id="dettaglio-titolo"></h2>
+                            <p id="dettaglio-luogo" class="dettaglio-luogo"></p>
+                        </div>
+                        <p class="dettaglio-prezzo">
+                            <strong id="dettaglio-prezzo"></strong><span id="dettaglio-unita"></span>
+                        </p>
+                    </div>
+
+                    <ul id="dettaglio-meta" class="meta-riga"></ul>
+                    <p id="dettaglio-descrizione" class="dettaglio-descrizione"></p>
+
+                    <h3 class="titoletto">Servizi</h3>
+                    <ul id="dettaglio-servizi" class="servizi-griglia"></ul>
+
+                    <h3 class="titoletto" id="titolo-form-prenota">Prenota il soggiorno</h3>
+                    <form id="form-prenota" novalidate>
+                        <input type="hidden" id="prenota-id">
+
+                        <!-- Campi solo per i soggiorni brevi -->
+                        <div class="riga-campi" id="prenota-campi-date">
+                            <div class="campo">
+                                <label for="prenota-checkin">Check-in</label>
+                                <input type="date" id="prenota-checkin" required>
+                            </div>
+                            <div class="campo">
+                                <label for="prenota-checkout">Check-out</label>
+                                <input type="date" id="prenota-checkout" required>
+                            </div>
+                            <div class="campo">
+                                <label for="prenota-ospiti">Ospiti</label>
+                                <input type="number" id="prenota-ospiti" min="1" value="2" required>
+                            </div>
+                        </div>
+
+                        <div class="riga-campi">
+                            <div class="campo">
+                                <label for="prenota-nome">Nome e cognome</label>
+                                <input type="text" id="prenota-nome" autocomplete="name"
+                                       required minlength="2" maxlength="100">
+                            </div>
+                            <div class="campo">
+                                <label for="prenota-email">Email</label>
+                                <input type="email" id="prenota-email" autocomplete="email"
+                                       required maxlength="100">
+                            </div>
+                        </div>
+
+                        <!-- Campo solo per gli affitti lunghi -->
+                        <div class="campo" id="prenota-campo-messaggio" hidden>
+                            <label for="prenota-messaggio">Messaggio (facoltativo)</label>
+                            <textarea id="prenota-messaggio" rows="3" maxlength="2000"
+                                      placeholder="Presentati e indica quando vorresti visitare l'immobile"></textarea>
+                        </div>
+
+                        <!-- Riepilogo prezzo (solo brevi), aggiornato dal JS -->
+                        <p id="prenota-totale" class="totale" aria-live="polite" hidden></p>
+
+                        <p id="errore-prenota" class="messaggio-errore" role="alert" hidden></p>
+
+                        <button type="submit" id="btn-conferma" class="btn btn-primario largo">
+                            Conferma prenotazione
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Vista 2: conferma con codice -->
+            <div id="vista-conferma" class="conferma" hidden>
+                <div class="icona-ok" aria-hidden="true">✓</div>
+                <h2 id="conferma-titolo">Prenotazione confermata!</h2>
+                <p id="conferma-testo">Conserva il codice: ti servirà per ritrovare la prenotazione.</p>
+                <p class="codice-grande" id="codice-conferma"></p>
+                <dl class="riepilogo" id="riepilogo-conferma"></dl>
+                <button class="btn btn-primario largo" data-chiudi>Ho capito</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== MODALE: TROVA PRENOTAZIONE =================== -->
+    <div id="modale-codice" class="modale" hidden>
+        <div class="modale-box" role="dialog" aria-modal="true"
+             aria-labelledby="titolo-codice">
+            <button class="chiudi" data-chiudi aria-label="Chiudi">&times;</button>
+
+            <h2 id="titolo-codice">La mia prenotazione</h2>
+            <p>Inserisci il codice ricevuto alla conferma della prenotazione
+               o della richiesta.</p>
+
+            <form id="form-codice" novalidate>
+                <div class="campo">
+                    <label for="cerca-codice">Codice</label>
+                    <input type="text" id="cerca-codice" required maxlength="8"
+                           placeholder="es. A1B2C3D4" style="text-transform: uppercase">
+                </div>
+                <button type="submit" class="btn btn-primario largo">Cerca</button>
+            </form>
+
+            <div id="risultato-codice" class="risultato" hidden></div>
+        </div>
+    </div>
+
+    <!-- ============================== FOOTER ============================== -->
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <p class="logo logo-footer">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                    <path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor"
+                          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5.5 10.5V20h13v-9.5" fill="none" stroke="currentColor"
+                          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Dimora
+            </p>
+            <p>Progetto d'esame · Laboratorio di Applicazioni e Servizi Web</p>
+            <p><a href="admin/login.php">Accesso amministratori</a></p>
+        </div>
+    </footer>
+
+    <!-- Notifiche temporanee -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="assets/app.js"></script>
+</body>
+</html>

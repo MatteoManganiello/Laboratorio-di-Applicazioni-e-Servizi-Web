@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Terrazza con vista sul golfo di Napoli e il Vesuvio">
+  <defs>
+    <linearGradient id="albaNa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4c98e"/>
+      <stop offset=".6" stop-color="#e8a173"/>
+      <stop offset="1" stop-color="#d98a68"/>
+    </linearGradient>
+    <linearGradient id="mare" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f6f7d"/>
+      <stop offset="1" stop-color="#2f5361"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#albaNa)"/>
+  <circle cx="400" cy="235" r="46" fill="#fbe6bb"/>
+  <!-- vesuvio -->
+  <path d="M180 330 L330 200 L385 230 L430 205 L580 330 Z" fill="#7a6472"/>
+  <path d="M330 200 L385 230 L430 205 L415 190 L372 212 L345 190 Z" fill="#93808c"/>
+  <!-- mare -->
+  <rect y="330" width="800" height="170" fill="url(#mare)"/>
+  <g stroke="#6f9aa4" stroke-width="4" stroke-linecap="round" opacity=".7">
+    <line x1="100" y1="370" x2="210" y2="370"/>
+    <line x1="330" y1="400" x2="470" y2="400"/>
+    <line x1="560" y1="360" x2="680" y2="360"/>
+    <line x1="180" y1="440" x2="320" y2="440"/>
+    <line x1="500" y1="460" x2="640" y2="460"/>
+  </g>
+  <path d="M292 348 l22 0 l-11 -18 Z" fill="#f4ecdd"/>
+  <path d="M540 384 l26 0 l-13 -20 Z" fill="#f4ecdd"/>
+  <!-- pavimento terrazza -->
+  <rect y="500" width="800" height="100" fill="#c96f4a"/>
+  <g stroke="#b25a39" stroke-width="4">
+    <line x1="0" y1="530" x2="800" y2="530"/>
+    <line x1="0" y1="565" x2="800" y2="565"/>
+    <line x1="130" y1="500" x2="110" y2="600"/>
+    <line x1="320" y1="500" x2="305" y2="600"/>
+    <line x1="500" y1="500" x2="495" y2="600"/>
+    <line x1="680" y1="500" x2="690" y2="600"/>
+  </g>
+  <!-- ringhiera -->
+  <g stroke="#3b3a37" stroke-width="6">
+    <line x1="0" y1="500" x2="800" y2="500"/>
+    <line x1="40" y1="500" x2="40" y2="430"/>
+    <line x1="140" y1="500" x2="140" y2="430"/>
+    <line x1="240" y1="500" x2="240" y2="430"/>
+    <line x1="340" y1="500" x2="340" y2="430"/>
+    <line x1="440" y1="500" x2="440" y2="430"/>
+    <line x1="540" y1="500" x2="540" y2="430"/>
+    <line x1="640" y1="500" x2="640" y2="430"/>
+    <line x1="740" y1="500" x2="740" y2="430"/>
+    <line x1="0" y1="430" x2="800" y2="430"/>
+  </g>
+  <!-- limone in vaso -->
+  <g>
+    <path d="M672 520 h76 l-10 60 h-56 Z" fill="#a8593d"/>
+    <path d="M710 520 C680 470 676 440 706 408 C724 442 726 476 710 520 Z" fill="#4f7a4a"/>
+    <path d="M710 520 C738 478 748 448 728 414 C712 446 704 482 710 520 Z" fill="#3c5f3a"/>
+    <circle cx="694" cy="470" r="9" fill="#e8c256"/>
+    <circle cx="726" cy="452" r="9" fill="#e8c256"/>
+  </g>
+</svg>

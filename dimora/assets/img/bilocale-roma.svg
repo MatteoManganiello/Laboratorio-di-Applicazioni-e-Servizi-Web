@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Facciata romana color ocra con persiane verdi e pino marittimo">
+  <defs>
+    <linearGradient id="cieloRm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe0e8"/>
+      <stop offset="1" stop-color="#ecdfc8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#cieloRm)"/>
+  <!-- pino marittimo -->
+  <g>
+    <path d="M640 210 C570 200 550 150 600 120 C610 80 680 70 706 100 C760 90 790 130 756 165 C790 195 740 226 700 216 C680 228 652 226 640 210 Z" fill="#4a6b45"/>
+    <g stroke="#6d4a30" stroke-width="10" stroke-linecap="round" fill="none">
+      <path d="M676 600 C676 480 668 320 664 210"/>
+      <path d="M664 300 C630 270 610 250 600 225"/>
+      <path d="M668 260 C700 235 720 220 732 195"/>
+    </g>
+  </g>
+  <!-- facciata -->
+  <rect x="60" y="120" width="480" height="480" fill="#d99a4e"/>
+  <rect x="60" y="120" width="480" height="18" fill="#b6763a"/>
+  <rect x="60" y="300" width="480" height="12" fill="#c98840"/>
+  <!-- finestre con persiane -->
+  <g>
+    <g transform="translate(110,170)">
+      <rect x="-34" y="0" width="30" height="86" rx="3" fill="#42603f"/>
+      <rect x="72" y="0" width="30" height="86" rx="3" fill="#42603f"/>
+      <rect width="68" height="86" rx="3" fill="#33302b"/>
+      <line x1="34" y1="0" x2="34" y2="86" stroke="#d99a4e" stroke-width="4"/>
+    </g>
+    <g transform="translate(300,170)">
+      <rect x="-34" y="0" width="30" height="86" rx="3" fill="#42603f"/>
+      <rect x="72" y="0" width="30" height="86" rx="3" fill="#42603f"/>
+      <rect width="68" height="86" rx="3" fill="#33302b"/>
+      <line x1="34" y1="0" x2="34" y2="86" stroke="#d99a4e" stroke-width="4"/>
+    </g>
+    <g transform="translate(110,360)">
+      <rect x="-34" y="0" width="30" height="86" rx="3" fill="#42603f"/>
+      <rect x="72" y="0" width="30" height="86" rx="3" fill="#42603f"/>
+      <rect width="68" height="86" rx="3" fill="#33302b"/>
+      <line x1="34" y1="0" x2="34" y2="86" stroke="#d99a4e" stroke-width="4"/>
+    </g>
+    <g transform="translate(300,360)">
+      <rect x="-34" y="0" width="30" height="86" rx="3" fill="#42603f"/>
+      <rect x="72" y="0" width="30" height="86" rx="3" fill="#42603f"/>
+      <rect width="68" height="86" rx="3" fill="#33302b"/>
+      <line x1="34" y1="0" x2="34" y2="86" stroke="#d99a4e" stroke-width="4"/>
+    </g>
+  </g>
+  <!-- balconcini in ferro -->
+  <g stroke="#3b3a37" stroke-width="5">
+    <line x1="66" y1="262" x2="222" y2="262"/>
+    <line x1="86" y1="262" x2="86" y2="238"/>
+    <line x1="120" y1="262" x2="120" y2="238"/>
+    <line x1="154" y1="262" x2="154" y2="238"/>
+    <line x1="188" y1="262" x2="188" y2="238"/>
+    <line x1="256" y1="262" x2="412" y2="262"/>
+    <line x1="276" y1="262" x2="276" y2="238"/>
+    <line x1="310" y1="262" x2="310" y2="238"/>
+    <line x1="344" y1="262" x2="344" y2="238"/>
+    <line x1="378" y1="262" x2="378" y2="238"/>
+  </g>
+  <!-- portone -->
+  <rect x="440" y="440" width="76" height="160" rx="38" fill="#4a3826"/>
+  <circle cx="500" cy="530" r="5" fill="#c9a86a"/>
+  <!-- vespa parcheggiata (silhouette) -->
+  <g fill="#7a8a8f">
+    <circle cx="600" cy="560" r="22"/>
+    <circle cx="720" cy="560" r="22"/>
+    <path d="M592 540 C620 505 660 505 676 530 L724 536 C736 540 736 556 722 558 L598 558 Z"/>
+    <rect x="648" y="492" width="10" height="36" rx="5" transform="rotate(18 653 510)"/>
+  </g>
+  <circle cx="600" cy="560" r="9" fill="#e9e4dc"/>
+  <circle cx="720" cy="560" r="9" fill="#e9e4dc"/>
+</svg>
